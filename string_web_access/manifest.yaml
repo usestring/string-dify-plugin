@@ -1,0 +1,36 @@
+version: 0.0.1
+type: plugin
+author: usestring
+name: string_web_access
+label:
+  en_US: String Web Access
+description:
+  en_US: Search the web, fetch any URL and map a site as clean, LLM-ready Markdown.
+icon: icon.png
+created_at: "2026-12-01T00:00:00Z"
+resource:
+  memory: 134217728
+  permission: {}
+plugins:
+  tools:
+    - provider/string_web_access.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.14.0
+privacy: PRIVACY.md
+repo: https://github.com/usestring/string-dify-plugin
+contact: support@usestring.ai
+network:
+  domains:
+    - request.usestring.ai
+tags:
+  - search
+  - rag
+verified: false

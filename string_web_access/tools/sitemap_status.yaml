@@ -1,0 +1,66 @@
+identity:
+  name: sitemap_status
+  author: usestring
+  label:
+    en_US: Check a crawl and read its URLs
+description:
+  human:
+    en_US: Check a crawl's progress, and once it finishes, get the URLs it found with each page's status code, depth and parent page.
+  llm: >-
+    Check a crawl job and, once it has finished, read the URLs it found. Statuses run
+    awaiting_approval, then running, then one of completed, failed, canceled or
+    token_cap_exceeded (the spend cap was reached; the URLs found so far are still readable).
+    While running it returns pending and processed counts and no URLs. partial_state means an
+    interrupted start, so call the start tool again. Set wait_seconds to wait for a running job to
+    finish within this call. A finished job returns total and urls, one page of results chosen by
+    limit and offset; each entry has url, statusCode (0 means found but not fetched), depth,
+    parentUrl, isSitemap and sourceType. Call again with offset advanced by limit until it reaches
+    total, and read a page's content with the fetch tool.
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Job ID
+    human_description:
+      en_US: The jobId that Quote a site crawl returned.
+    llm_description: The jobId the quote tool returned.
+  - name: wait_seconds
+    type: number
+    required: false
+    form: llm
+    default: 30
+    min: 0
+    max: 120
+    label:
+      en_US: Wait (seconds)
+    human_description:
+      en_US: How long to wait for a running crawl to finish before answering, 0 to 120. 30 by default.
+    llm_description: Optional. Seconds to wait for a running crawl to finish before answering, 0 to 120 (default 30).
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    default: 100
+    min: 1
+    max: 5000
+    label:
+      en_US: URLs per page
+    human_description:
+      en_US: How many URLs to return from a finished crawl, 1 to 5000. 100 by default.
+    llm_description: Optional. URLs to return per page from a finished crawl, 1 to 5000 (default 100).
+  - name: offset
+    type: number
+    required: false
+    form: llm
+    default: 0
+    min: 0
+    label:
+      en_US: Offset
+    human_description:
+      en_US: How many URLs to skip, for reading the next page of results.
+    llm_description: Optional. URLs to skip, for paging through a finished crawl's results (default 0).
+extra:
+  python:
+    source: tools/sitemap_status.py

@@ -1,0 +1,80 @@
+identity:
+  name: sitemap_quote
+  author: usestring
+  label:
+    en_US: Quote a site crawl
+description:
+  human:
+    en_US: Quote a crawl that maps the URLs on one site. Returns a job ID with the estimated page count and cost. Nothing is crawled or billed until the job is started.
+  llm: >-
+    Quote a crawl that maps the URLs of public pages on one website. Nothing is crawled or billed:
+    the quote creates a job that waits for approval. Starting from one URL, the crawler follows
+    links on the same domain breadth first, and can also read the site's /sitemap.xml. Use it to
+    list a site's pages before fetching them, not to read one page (use the fetch tool) or to
+    search the web (use the search tool). Returns jobId, estimatedPages and estimatedCostUsd with
+    status awaiting_approval. Next, show the user estimatedCostUsd, and only once they approve
+    that cost, call the start tool with the jobId.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Start URL
+    human_description:
+      en_US: The http or https URL to start from. The crawl stays on this URL's domain.
+    llm_description: The full http or https URL to start crawling from. The crawl stays on this URL's domain.
+  - name: max_pages
+    type: number
+    required: false
+    form: llm
+    min: 1
+    max: 10000
+    label:
+      en_US: Maximum pages
+    human_description:
+      en_US: Pages to crawl at most, 1 to 10000. 10 when empty. Each crawled page is billed once the crawl starts.
+    llm_description: Optional. Maximum pages to crawl, 1 to 10000 (10 when omitted). Each crawled page is billed once the crawl starts.
+  - name: max_depth
+    type: number
+    required: false
+    form: llm
+    min: 1
+    max: 100
+    label:
+      en_US: Maximum depth
+    human_description:
+      en_US: How many links away from the start URL to follow, 1 to 100. 2 when empty.
+    llm_description: Optional. Maximum link depth from the start URL, 1 to 100 (2 when omitted).
+  - name: path_prefix
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Path prefix
+    human_description:
+      en_US: Only crawl URLs whose path starts with this, such as /docs.
+    llm_description: Optional. Only crawl URLs whose path starts with this prefix, such as /docs.
+  - name: use_sitemap
+    type: boolean
+    required: false
+    form: llm
+    default: false
+    label:
+      en_US: Read sitemap.xml
+    human_description:
+      en_US: Also start from the site's /sitemap.xml, which finds pages that links miss. Adds one billed page.
+    llm_description: Optional. Also seed the crawl from the site's root /sitemap.xml (one extra billed page; finds pages that links miss).
+  - name: budget_usd
+    type: number
+    required: false
+    form: llm
+    min: 0.0001
+    label:
+      en_US: Spend cap (USD)
+    human_description:
+      en_US: Stop the crawl before it spends more than this. The quote itself is the cap when empty.
+    llm_description: Optional spend ceiling in USD, at least 0.0001. The crawl stops with status token_cap_exceeded before passing it. When omitted, the quote is the cap.
+extra:
+  python:
+    source: tools/sitemap_quote.py

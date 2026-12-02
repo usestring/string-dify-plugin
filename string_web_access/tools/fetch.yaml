@@ -1,0 +1,52 @@
+identity:
+  name: fetch
+  author: usestring
+  label:
+    en_US: Fetch a URL
+description:
+  human:
+    en_US: Fetch any URL and get the page back as clean, LLM-ready Markdown.
+  llm: >-
+    Fetch any http or https URL and get the page back as clean, LLM-ready Markdown. When the site
+    answers with an error status, the output says so above the page it returned. Set country_code
+    to read the page as it is served in one country.
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: URL
+    human_description:
+      en_US: The http or https URL of the page to fetch.
+    llm_description: The full http or https URL of the page to fetch.
+  - name: country_code
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Country
+    human_description:
+      en_US: Two-letter country code (ISO 3166-1 alpha-2) to fetch the page from, for sites that serve different content by country, such as GB.
+    llm_description: Optional ISO 3166-1 alpha-2 country to fetch the page from, such as GB. Leave empty unless the page differs by country.
+  - name: main_content_only
+    type: boolean
+    required: false
+    form: form
+    default: false
+    label:
+      en_US: Main content only
+    human_description:
+      en_US: Leave out navigation, footers and other page chrome, keeping the main content.
+  - name: max_characters
+    type: number
+    required: false
+    form: form
+    min: 1
+    label:
+      en_US: Maximum characters
+    human_description:
+      en_US: Cut the returned page to this many characters, with a note giving its full length. Empty returns the whole page.
+extra:
+  python:
+    source: tools/fetch.py

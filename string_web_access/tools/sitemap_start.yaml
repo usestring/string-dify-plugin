@@ -1,0 +1,36 @@
+identity:
+  name: sitemap_start
+  author: usestring
+  label:
+    en_US: Start a quoted crawl
+description:
+  human:
+    en_US: Start a crawl that Quote a site crawl priced. Pages are billed as they are crawled, up to the quote or the spend cap.
+  llm: >-
+    Start a crawl that the quote tool priced. This is the billing step: pages are billed as they
+    are crawled, capped by the quote or budget_usd. Call it only after the user has approved the
+    quote's estimatedCostUsd. A 402 means the balance cannot cover the quote. A 409 partial_state
+    means an earlier start was interrupted, so call this tool again. Returns the jobId and its new
+    status. Next, call the status tool until the job finishes; its last answer carries the URLs.
+parameters:
+  - name: job_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Job ID
+    human_description:
+      en_US: The jobId that Quote a site crawl returned.
+    llm_description: The jobId the quote tool returned.
+  - name: max_cost_usd
+    type: number
+    required: false
+    form: form
+    min: 0.0001
+    label:
+      en_US: Largest quote to start (USD)
+    human_description:
+      en_US: Refuse to start any crawl quoted above this amount. Empty starts any quote this tool is given.
+extra:
+  python:
+    source: tools/sitemap_start.py

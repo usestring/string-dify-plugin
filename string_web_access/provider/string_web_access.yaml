@@ -1,0 +1,31 @@
+identity:
+  author: usestring
+  name: string_web_access
+  label:
+    en_US: String Web Access
+  description:
+    en_US: Search the web, fetch any URL and map a site as clean, LLM-ready Markdown.
+  icon: icon.png
+  tags:
+    - search
+    - rag
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: String API key
+    placeholder:
+      en_US: Paste your String API key
+    help:
+      en_US: Create a key in the String dashboard under API Keys. Dify stores it as a secret, and the plugin sends it only to request.usestring.ai.
+    url: https://portal.usestring.ai/api-keys
+tools:
+  - tools/search.yaml
+  - tools/fetch.yaml
+  - tools/sitemap_quote.yaml
+  - tools/sitemap_start.yaml
+  - tools/sitemap_status.yaml
+extra:
+  python:
+    source: provider/string_web_access.py

@@ -1,0 +1,99 @@
+identity:
+  name: search
+  author: usestring
+  label:
+    en_US: Search the web
+description:
+  human:
+    en_US: Search the web and get ranked results back as JSON, with the title, URL and snippet of each page, plus any knowledge panel, local listings or answer boxes the results page showed.
+  llm: >-
+    Search the web and get the results back as JSON. `results` holds the ranked pages, each with
+    position, title, url, displayUrl and snippet. A Google search can also return what the results
+    page showed around them: a knowledge panel (`entity`), local businesses (`places`), AI overviews
+    (`overviews`), People also ask and answer widgets. Read those before treating an empty
+    `results` as no answer. A snippet is not the page: use the fetch tool on a result's url to read it.
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Query
+    human_description:
+      en_US: "What to search for. Quoted phrases and site: filters are passed to the search engine as written."
+    llm_description: "The search query to run. Quoted phrases and site: filters pass through to the engine."
+  - name: engine
+    type: select
+    required: false
+    form: form
+    default: google
+    options:
+      - value: google
+        label:
+          en_US: Google
+      - value: duckduckgo
+        label:
+          en_US: DuckDuckGo
+      - value: brave
+        label:
+          en_US: Brave
+    label:
+      en_US: Search engine
+    human_description:
+      en_US: The engine to query. Only Google returns knowledge panels, local listings and overviews, and only Google takes a date range.
+  - name: country
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Country
+    human_description:
+      en_US: Two-letter country code (ISO 3166-1 alpha-2) that localizes the results, such as US or GB. US when empty.
+    llm_description: Optional ISO 3166-1 alpha-2 country code that localizes the results, such as GB. Leave empty for US.
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Language
+    human_description:
+      en_US: Language of the results, such as en or pt-br.
+    llm_description: Optional language tag for the results, such as en or pt-br.
+  - name: date_range
+    type: select
+    required: false
+    form: llm
+    options:
+      - value: hour
+        label:
+          en_US: Past hour
+      - value: day
+        label:
+          en_US: Past day
+      - value: week
+        label:
+          en_US: Past week
+      - value: month
+        label:
+          en_US: Past month
+      - value: year
+        label:
+          en_US: Past year
+    label:
+      en_US: Published within
+    human_description:
+      en_US: Only return pages published within this window. Google only.
+    llm_description: Optional. Only return pages published in the past hour, day, week, month or year. Works with the Google engine only.
+  - name: max_results
+    type: number
+    required: false
+    form: form
+    min: 1
+    max: 50
+    label:
+      en_US: Maximum results
+    human_description:
+      en_US: Organic results to return, 1 to 50. Empty returns one results page, about ten results. Google is paged until it has this many, and each page is billed as one search.
+extra:
+  python:
+    source: tools/search.py
