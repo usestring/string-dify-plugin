@@ -18,7 +18,7 @@ Search the web, fetch any URL and map a site as clean, LLM-ready Markdown, from 
 
 ## Setup
 
-1. Sign in at https://portal.usestring.ai/api-keys and select **Generate key**. Copy the key; it is shown once.
+1. Sign in at https://portal.usestring.ai/api-keys?utm_source=dify and select **Generate key**. Copy the key; it is shown once.
 2. In Dify, install **String Web Access** from the Marketplace.
 3. Open the plugin, select **Authorize**, paste the key into **String API key** and save. Dify checks the key against String's free balance endpoint, so saving it costs nothing.
 

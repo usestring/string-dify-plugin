@@ -8,7 +8,7 @@ The plugin itself lives in [`string_web_access/`](string_web_access/). Its [READ
 
 From the Dify Marketplace, search for **String Web Access**. To install a build from this repository instead, download the `.difypkg` from a release and choose **Install plugin > Local package file** in Dify.
 
-You need a String API key from https://portal.usestring.ai/api-keys.
+You need a String API key from https://portal.usestring.ai/api-keys?utm_source=dify.
 
 ## Develop
 

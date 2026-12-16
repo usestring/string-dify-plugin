@@ -19,7 +19,7 @@ credentials_for_provider:
       en_US: Paste your String API key
     help:
       en_US: Create a key in the String dashboard under API Keys. Dify stores it as a secret, and the plugin sends it only to request.usestring.ai.
-    url: https://portal.usestring.ai/api-keys
+    url: https://portal.usestring.ai/api-keys?utm_source=dify
 tools:
   - tools/search.yaml
   - tools/fetch.yaml
